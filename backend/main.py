@@ -1,5 +1,6 @@
 from typing import Optional
 import datetime
+import os
 
 from fastapi import FastAPI, Depends, HTTPException, status
 
@@ -8,10 +9,19 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 # pyrefly: ignore [missing-import]
 import bcrypt
-from database import engine, Base, get_db
+from database import engine, Base, get_db, SessionLocal
 import models
 import schemas
+import seed as seed_module
 from vision_service import analyze_meal_image, data_url_to_image
+
+# Read allowed origins from environment; falls back to localhost:5173 for local dev.
+# In production, set ALLOWED_ORIGINS to a comma-separated list of your frontend
+# origins, e.g. "https://my-app.vercel.app".
+_allowed_origins_env = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173")
+ALLOWED_ORIGINS: list[str] = (
+    [o.strip() for o in _allowed_origins_env.split(",") if o.strip()]
+)
 
 # Setup password hashing
 def verify_password(plain_password: str, hashed_password: str) -> bool:
@@ -20,15 +30,26 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 def get_password_hash(password: str) -> str:
     return bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
 
-# Create database tables
-Base.metadata.create_all(bind=engine)
-
 app = FastAPI(title="Macro Tracker API")
+
+# Create all database tables on startup (idempotent — safe to run every boot).
+# On Postgres/Neon this issues CREATE TABLE IF NOT EXISTS statements.
+@app.on_event("startup")
+def on_startup():
+    Base.metadata.create_all(bind=engine)
+    # Insert demo data when the database is brand new (idempotent — no-ops if
+    # any user already exists).  Use SessionLocal directly so the session is
+    # properly closed even if seeding raises.
+    db = SessionLocal()
+    try:
+        seed_module.run_seed(db)
+    finally:
+        db.close()
 
 # Add CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

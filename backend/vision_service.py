@@ -14,20 +14,51 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_
 
 MODEL_NAME = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 
+# Maximum size (in bytes) accepted for an uploaded image.
+# Images are held in memory only — nothing is written to disk.
+MAX_IMAGE_BYTES: int = 5 * 1024 * 1024  # 5 MB
+
+# Explicit allowlist of MIME types we accept.  Other image/* subtypes (e.g.
+# image/svg+xml, image/x-icon) are rejected because they are either not real
+# photos or not supported by the Gemini vision API.
+ALLOWED_MIME_TYPES: frozenset[str] = frozenset({
+    "image/jpeg",
+    "image/png",
+    "image/gif",
+    "image/webp",
+    "image/heic",
+    "image/heif",
+})
+
 
 def data_url_to_image(image_data_url: str) -> Tuple[bytes, str]:
+    """Parse a base64 data URL, validate MIME type and size, return raw bytes.
+
+    Raises ValueError for any validation failure so callers can return HTTP 400.
+    No bytes are written to the filesystem at any point.
+    """
     match = re.match(r"^data:(?P<mime>[-\w.+/]+);base64,(?P<data>.+)$", image_data_url, re.DOTALL)
     if not match:
         raise ValueError("Expected an image data URL.")
 
-    mime_type = match.group("mime")
-    if not mime_type.startswith("image/"):
-        raise ValueError("Uploaded file must be an image.")
+    mime_type = match.group("mime").lower()
+
+    if mime_type not in ALLOWED_MIME_TYPES:
+        allowed = ", ".join(sorted(ALLOWED_MIME_TYPES))
+        raise ValueError(
+            f"Unsupported file type '{mime_type}'. Allowed types: {allowed}."
+        )
 
     try:
-        return base64.b64decode(match.group("data"), validate=True), mime_type
+        image_bytes = base64.b64decode(match.group("data"), validate=True)
     except ValueError as exc:
         raise ValueError("Image data is not valid base64.") from exc
+
+    if len(image_bytes) > MAX_IMAGE_BYTES:
+        limit_mb = MAX_IMAGE_BYTES // (1024 * 1024)
+        raise ValueError(f"Image exceeds the {limit_mb} MB size limit.")
+
+    return image_bytes, mime_type
 
 
 def analyze_meal_image(image_data: bytes, mime_type: str) -> Dict[str, Any]:
