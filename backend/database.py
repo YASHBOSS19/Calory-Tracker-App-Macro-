@@ -3,14 +3,16 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
 # Read DATABASE_URL from the environment; fall back to local SQLite for development.
-# Neon (and many PaaS providers) issue "postgres://" URLs — SQLAlchemy requires
-# "postgresql://" so we normalise the scheme here.
-_raw_url: str = os.getenv("DATABASE_URL", "sqlite:///./meal_vision_quest.db")
-DATABASE_URL: str = (
-    _raw_url.replace("postgres://", "postgresql://", 1)
-    if _raw_url.startswith("postgres://")
-    else _raw_url
-)
+# Neon (and many PaaS providers) issue "postgres://" or "postgresql://" URLs.
+# SQLAlchemy 2.1 defaults bare "postgresql://" to psycopg (v3), so we explicitly
+# select the installed psycopg2-binary driver unless a driver is already specified.
+_raw_url: str = (os.getenv("DATABASE_URL") or "").strip() or "sqlite:///./meal_vision_quest.db"
+if _raw_url.startswith("postgres://"):
+    DATABASE_URL: str = _raw_url.replace("postgres://", "postgresql+psycopg2://", 1)
+elif _raw_url.startswith("postgresql://"):
+    DATABASE_URL = _raw_url.replace("postgresql://", "postgresql+psycopg2://", 1)
+else:
+    DATABASE_URL = _raw_url
 
 _is_sqlite = DATABASE_URL.startswith("sqlite")
 

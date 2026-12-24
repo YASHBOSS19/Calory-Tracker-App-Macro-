@@ -2,6 +2,13 @@ from typing import Optional
 import datetime
 import os
 
+from dotenv import load_dotenv
+
+# Load backend/.env before importing database/vision modules so DATABASE_URL
+# and GEMINI_API_KEY are available in local dev. Does not override existing
+# environment variables (e.g. those injected by Render).
+load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
+
 from fastapi import FastAPI, Depends, HTTPException, status
 
 from fastapi.middleware.cors import CORSMiddleware
@@ -20,7 +27,7 @@ from vision_service import analyze_meal_image, data_url_to_image
 # origins, e.g. "https://my-app.vercel.app".
 _allowed_origins_env = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173")
 ALLOWED_ORIGINS: list[str] = (
-    [o.strip() for o in _allowed_origins_env.split(",") if o.strip()]
+    [o.strip().rstrip("/") for o in _allowed_origins_env.split(",") if o.strip().rstrip("/")]
 )
 
 # Setup password hashing
