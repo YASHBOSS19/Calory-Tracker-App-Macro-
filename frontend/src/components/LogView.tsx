@@ -1,7 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-
-const API_BASE = "http://localhost:8000";
+import { API_BASE } from "../lib/api";
 
 const QUICK_FOODS = [
   { name: "Banana", portion: "1 medium", calories: 105, protein_g: 1.3, carbs_g: 27, fats_g: 0.4 },

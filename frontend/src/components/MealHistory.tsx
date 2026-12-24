@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { Flame, Loader2 } from "lucide-react";
+import { API_BASE } from "../lib/api";
 
 export type Log = {
   id: number | string;
@@ -19,7 +20,7 @@ export function MealHistory() {
 
   const fetchLogs = async () => {
     try {
-      const response = await axios.get("http://localhost:8000/logs"); // Adjust to your GET endpoint
+      const response = await axios.get(`${API_BASE}/logs`); // Adjust to your GET endpoint
       setLogs(response.data);
     } catch (error) {
       console.error("Failed to fetch logs", error);

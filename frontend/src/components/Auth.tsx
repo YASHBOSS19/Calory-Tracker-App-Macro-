@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import axios from "axios";
 import { Eye, EyeOff } from "lucide-react";
 import { ProfileGoalsWizard } from "./SettingsView";
+import { API_BASE } from "../lib/api";
 
 export function Auth({ onSignIn, onBack }: { onSignIn: (user: any) => void, onBack: () => void }) {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -19,14 +20,14 @@ export function Auth({ onSignIn, onBack }: { onSignIn: (user: any) => void, onBa
     
     try {
       if (isSignUp) {
-        const response = await axios.post("http://localhost:8000/signup", {
+        const response = await axios.post(`${API_BASE}/signup`, {
           email,
           password,
           full_name: fullName
         });
         setPendingUser(response.data);
       } else {
-        const response = await axios.post("http://localhost:8000/login", {
+        const response = await axios.post(`${API_BASE}/login`, {
           email,
           password
         });

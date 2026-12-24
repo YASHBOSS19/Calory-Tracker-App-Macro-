@@ -120,5 +120,37 @@ The application will be available at `http://localhost:5173`.
 
 ---
 
+## 🚀 Deployment
+
+### Backend — Render
+
+1. Create a new **Web Service** on [Render](https://render.com) pointing at the `backend/` directory.
+2. Set the **Start Command** to:
+   ```
+   uvicorn main:app --host 0.0.0.0 --port $PORT
+   ```
+3. Add the following **Environment Variables** in the Render dashboard:
+
+   | Variable | Description |
+   |---|---|
+   | `DATABASE_URL` | Neon (or other Postgres) connection string. Omit to use SQLite (not recommended in production). |
+   | `GEMINI_API_KEY` | Your Google AI / Gemini API key. |
+   | `ALLOWED_ORIGINS` | Comma-separated list of allowed frontend URLs, e.g. `https://my-app.vercel.app`. |
+
+   > **Note:** On the free Render tier the service spins down after inactivity. The first request after a cold start can take up to **60 seconds** while the dyno wakes up. This is normal.
+
+### Frontend — Vercel
+
+1. Import the repository into [Vercel](https://vercel.com) and set the **Root Directory** to `frontend/`.
+2. Add the following **Environment Variable** in the Vercel project settings:
+
+   | Variable | Description |
+   |---|---|
+   | `VITE_API_URL` | The public URL of your Render backend, e.g. `https://meal-vision-quest.onrender.com`. |
+
+3. Deploy. Vercel handles SPA routing automatically via `frontend/vercel.json`.
+
+---
+
 ## 🌟 Acknowledgments
 Built with ❤️ for health-conscious individuals who want to simplify their nutrition journey using the power of AI.

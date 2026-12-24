@@ -1,7 +1,7 @@
-# Environment variables
+# Environment variables — never commit real credentials
 .env
 backend/.env
-
+frontend/.env
 
 # Python
 __pycache__/
@@ -17,8 +17,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+/lib/
+/lib64/
 parts/
 sdist/
 var/
@@ -27,8 +27,16 @@ wheels/
 .installed.cfg
 *.egg
 
-# Node
+# Database files — keep out of version control
+*.db
+*.sqlite
+*.sqlite3
+/backend/meal_vision_quest.db
+
+# Node / frontend build artefacts
 node_modules/
 dist/
+build/
 .npm
-/backend/meal_vision_quest.db
+dist-ssr/
+

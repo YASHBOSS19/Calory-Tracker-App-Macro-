@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { Camera, List, Home, TrendingUp, Settings, Droplet, Flame, Plus } from "lucide-react";
+import { API_BASE } from "./lib/api";
 import { CalorieRing } from "./components/CalorieRing";
 import { MacroBar } from "./components/MacroBar";
 import { MealScanner } from "./components/MealScanner";
@@ -54,7 +55,7 @@ export default function App() {
     }
 
     try {
-      const response = await axios.get("http://localhost:8000/logs", {
+      const response = await axios.get(`${API_BASE}/logs`, {
         params: { user_id: user.id },
       });
       setLogs(response.data);
@@ -70,7 +71,7 @@ export default function App() {
     }
 
     try {
-      const response = await axios.get("http://localhost:8000/water", {
+      const response = await axios.get(`${API_BASE}/water`, {
         params: { user_id: user.id },
       });
       setWaterMl(response.data.total_ml || 0);
@@ -86,7 +87,7 @@ export default function App() {
     }
 
     try {
-      const response = await axios.get("http://localhost:8000/settings", {
+      const response = await axios.get(`${API_BASE}/settings`, {
         params: { user_id: user.id },
       });
       setGoals({
@@ -106,7 +107,7 @@ export default function App() {
     setAddingWater(ml);
 
     try {
-      await axios.post("http://localhost:8000/water", {
+      await axios.post(`${API_BASE}/water`, {
         user_id: user.id,
         ml,
       });

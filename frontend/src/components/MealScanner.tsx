@@ -2,8 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 import { Camera, Loader2, Sparkles, Upload, X } from "lucide-react";
 import { motion } from "framer-motion";
-
-const API_BASE = "http://localhost:8000";
+import { API_BASE } from "../lib/api";
 
 type AnalysisResult = {
   name: string;

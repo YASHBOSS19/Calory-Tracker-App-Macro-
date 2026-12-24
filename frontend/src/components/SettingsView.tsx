@@ -1,8 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { LogOut, Moon, Sun } from "lucide-react";
-
-const API_BASE = "http://localhost:8000";
+import { API_BASE } from "../lib/api";
 
 type Activity = "sedentary" | "light" | "moderate" | "active" | "very_active";
 type Goal = "lose" | "maintain" | "gain";
