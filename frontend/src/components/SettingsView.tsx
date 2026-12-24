@@ -73,8 +73,8 @@ export function SettingsView({
   }
 
   return (
-    <div className="mx-auto max-w-2xl pt-2 space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <h1 className="font-display text-2xl font-semibold">Settings</h1>
+    <div className="w-full pt-1 space-y-5 sm:space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <h1 className="font-display text-2xl sm:text-3xl font-bold">Settings</h1>
 
       {message && (
         <div className="rounded-2xl border border-calorie/20 bg-calorie/10 px-4 py-3 text-sm text-foreground">
@@ -82,53 +82,59 @@ export function SettingsView({
         </div>
       )}
 
-      <div className="rounded-3xl bg-card border border-border p-5 shadow-[var(--shadow-soft)]">
-        <div className="text-xs uppercase tracking-widest text-muted-foreground">Account</div>
-        <div className="font-medium mt-1">{user?.email || "No email"}</div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-start">
+        <div className="lg:col-span-6 space-y-4 sm:space-y-5">
+          <div className="rounded-3xl bg-card border border-border p-4 sm:p-5 shadow-[var(--shadow-soft)]">
+            <div className="text-xs uppercase tracking-widest text-muted-foreground">Account</div>
+            <div className="font-medium mt-1 break-all">{user?.email || "No email"}</div>
+          </div>
+
+          <div className="rounded-3xl bg-card border border-border p-4 sm:p-5 shadow-[var(--shadow-soft)] grid grid-cols-1 min-[340px]:grid-cols-2 gap-4">
+            <div className="min-w-0">
+              <div className="text-xs uppercase tracking-widest text-muted-foreground">TDEE</div>
+              <div className="font-display text-2xl font-semibold tabular-nums mt-0.5">{goals.tdee || "-"}</div>
+            </div>
+            <div className="min-w-0">
+              <div className="text-xs uppercase tracking-widest text-muted-foreground">Daily target</div>
+              <div className="font-display text-2xl font-semibold tabular-nums mt-0.5">{goals.calories || "-"}</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="lg:col-span-6 space-y-3 sm:space-y-4">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="w-full rounded-2xl bg-card border border-border p-4 sm:p-5 shadow-[var(--shadow-soft)] flex items-center justify-between gap-3 hover:bg-accent text-left"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              {theme === "dark" ? <Moon className="h-5 w-5 shrink-0" /> : <Sun className="h-5 w-5 shrink-0" />}
+              <span className="font-medium">Appearance</span>
+            </div>
+            <span className="text-sm text-muted-foreground capitalize shrink-0">{theme} mode</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMessage(null);
+              setEditing(true);
+            }}
+            className="w-full rounded-full h-12 border border-border bg-card font-medium hover:bg-accent shadow-[var(--shadow-soft)]"
+          >
+            Edit profile & goals
+          </button>
+
+          <button
+            type="button"
+            onClick={onSignOut}
+            className="w-full rounded-full h-12 border border-border bg-card text-destructive font-medium hover:bg-destructive/10 shadow-[var(--shadow-soft)] flex items-center justify-center gap-2"
+          >
+            <LogOut className="h-4 w-4 shrink-0" />
+            Sign out
+          </button>
+        </div>
       </div>
-
-      <div className="rounded-3xl bg-card border border-border p-5 shadow-[var(--shadow-soft)] grid grid-cols-2 gap-4">
-        <div>
-          <div className="text-xs uppercase tracking-widest text-muted-foreground">TDEE</div>
-          <div className="font-display text-2xl font-semibold tabular-nums">{goals.tdee || "-"}</div>
-        </div>
-        <div>
-          <div className="text-xs uppercase tracking-widest text-muted-foreground">Daily target</div>
-          <div className="font-display text-2xl font-semibold tabular-nums">{goals.calories || "-"}</div>
-        </div>
-      </div>
-
-      <button
-        type="button"
-        onClick={onToggleTheme}
-        className="w-full rounded-2xl bg-card border border-border p-5 shadow-[var(--shadow-soft)] flex items-center justify-between hover:bg-accent text-left"
-      >
-        <div className="flex items-center gap-3">
-          {theme === "dark" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
-          <span className="font-medium">Appearance</span>
-        </div>
-        <span className="text-sm text-muted-foreground capitalize">{theme} mode</span>
-      </button>
-
-      <button
-        type="button"
-        onClick={() => {
-          setMessage(null);
-          setEditing(true);
-        }}
-        className="w-full rounded-full h-12 border border-border bg-card font-medium hover:bg-accent shadow-[var(--shadow-soft)]"
-      >
-        Edit profile & goals
-      </button>
-
-      <button
-        type="button"
-        onClick={onSignOut}
-        className="w-full rounded-full h-12 border border-border bg-card text-destructive font-medium hover:bg-destructive/10 shadow-[var(--shadow-soft)] flex items-center justify-center gap-2"
-      >
-        <LogOut className="h-4 w-4" />
-        Sign out
-      </button>
     </div>
   );
 }
@@ -179,7 +185,7 @@ export function ProfileGoalsWizard({ userId, onDone }: { userId?: number | strin
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-9rem)] w-full max-w-md flex-col pb-6 pt-0 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="mx-auto flex min-h-[min(34rem,calc(100dvh-10rem))] w-full max-w-md flex-col pb-6 pt-2 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex gap-1.5 mb-8">
         {STEPS.map((_, index) => (
           <div
@@ -333,7 +339,7 @@ function Pill({ active, onClick, children }: { active: boolean; onClick: () => v
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-full h-11 text-sm font-medium border transition ${
+      className={`rounded-full h-11 px-2 text-xs sm:text-sm font-medium border transition truncate ${
         active ? "bg-calorie text-calorie-foreground border-calorie" : "border-border hover:bg-accent"
       }`}
     >
@@ -357,13 +363,13 @@ function ChoiceCard({
     <button
       type="button"
       onClick={onClick}
-      className={`relative w-full rounded-[1.5rem] border p-4 text-left transition ${
+      className={`relative w-full rounded-[1.5rem] border p-4 pr-9 text-left transition ${
         active ? "border-calorie bg-calorie/5" : "border-border hover:bg-accent"
       }`}
     >
       <div className="font-semibold">{title}</div>
       <div className="text-xs text-muted-foreground mt-1">{subtitle}</div>
-      {active && <span className="absolute right-14 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-calorie" />}
+      {active && <span className="absolute right-4 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-calorie" />}
     </button>
   );
 }

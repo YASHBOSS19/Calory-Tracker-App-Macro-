@@ -92,108 +92,111 @@ export function MealScanner({ onScanComplete, userId }: MealScannerProps) {
   };
 
   return (
-    <div className="flex flex-col items-center max-w-md mx-auto mt-4">
-      <div className="text-center mb-8">
-        <h2 className="font-display text-3xl font-bold mb-2">Scan a Meal</h2>
+    <div className="flex flex-col items-center w-full max-w-md lg:max-w-3xl mx-auto mt-2 sm:mt-4">
+      <div className="text-center mb-6 sm:mb-8">
+        <h2 className="font-display text-2xl sm:text-3xl font-bold mb-2">Scan a Meal</h2>
         <p className="text-muted-foreground text-sm">
           Upload or take a photo and AI will estimate the nutrition.
         </p>
       </div>
 
       {!preview ? (
-        <div className="w-full">
-          <div className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed border-border rounded-[2rem] bg-muted/10 mb-6">
+        <div className="w-full max-w-lg">
+          <div className="flex flex-col items-center justify-center w-full h-56 sm:h-64 lg:h-72 border-2 border-dashed border-border rounded-[2rem] bg-muted/10 mb-5 sm:mb-6 px-4 text-center">
             <Sparkles className="w-10 h-10 mb-3 text-calorie" />
             <p className="text-sm font-medium text-muted-foreground">
               Tap below to add your meal photo
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 w-full">
-            <label className="flex items-center justify-center gap-2 py-4 rounded-full border border-border bg-card hover:bg-muted/50 transition cursor-pointer font-medium shadow-[var(--shadow-soft)]">
-              <Camera className="h-5 w-5" />
-              Take Photo
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 w-full">
+            <label className="flex items-center justify-center gap-2 py-3.5 sm:py-4 px-4 rounded-full border border-border bg-card hover:bg-muted/50 transition cursor-pointer font-medium shadow-[var(--shadow-soft)]">
+              <Camera className="h-5 w-5 shrink-0" />
+              <span>Take Photo</span>
               <input type="file" accept="image/*" capture="environment" className="hidden" onChange={handleFileChange} />
             </label>
 
-            <label className="flex items-center justify-center gap-2 py-4 rounded-full border border-border bg-card hover:bg-muted/50 transition cursor-pointer font-medium shadow-[var(--shadow-soft)]">
-              <Upload className="h-5 w-5" />
-              Upload
+            <label className="flex items-center justify-center gap-2 py-3.5 sm:py-4 px-4 rounded-full border border-border bg-card hover:bg-muted/50 transition cursor-pointer font-medium shadow-[var(--shadow-soft)]">
+              <Upload className="h-5 w-5 shrink-0" />
+              <span>Upload</span>
               <input type="file" accept="image/*" className="hidden" onChange={handleFileChange} />
             </label>
           </div>
         </div>
       ) : (
-        <div className="w-full space-y-5">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-start">
           <div className="relative">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="relative h-64 rounded-[2rem] overflow-hidden border border-border shadow-[var(--shadow-soft)]"
+              className="relative h-56 sm:h-64 lg:h-80 rounded-[2rem] overflow-hidden border border-border shadow-[var(--shadow-soft)]"
             >
               <img src={preview} alt="Meal preview" className="w-full h-full object-cover" />
-            </motion.div>
-            <button
-              type="button"
-              onClick={clearImage}
-              className="absolute -top-3 -right-3 p-2 bg-background border border-border rounded-full shadow-md hover:bg-muted transition"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-
-          {error && <p className="text-sm text-center text-destructive">{error}</p>}
-
-          {!result ? (
-            <button
-              type="button"
-              onClick={handleScan}
-              disabled={analyzing}
-              className="w-full flex items-center justify-center gap-2 rounded-full bg-calorie text-calorie-foreground py-4 font-semibold hover:opacity-90 disabled:opacity-50 transition shadow-[var(--shadow-glow)]"
-            >
-              {analyzing ? (
-                <>
-                  <Loader2 className="h-5 w-5 animate-spin" />
-                  Analyzing...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="h-5 w-5" />
-                  Analyze with AI
-                </>
-              )}
-            </button>
-          ) : (
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="rounded-3xl bg-card border border-border p-5 space-y-4 shadow-[var(--shadow-soft)]"
-            >
-              <div>
-                <div className="text-xs uppercase tracking-widest text-muted-foreground">Detected</div>
-                <div className="font-display text-xl font-semibold">{result.name}</div>
-                <div className="text-xs text-muted-foreground">
-                  {result.portion} &middot; confidence: {result.confidence}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-4 gap-2 text-center">
-                <Stat label="kcal" value={Math.round(result.calories)} color="calorie" />
-                <Stat label="P (g)" value={Math.round(result.protein_g)} color="protein" />
-                <Stat label="C (g)" value={Math.round(result.carbs_g)} color="carbs" />
-                <Stat label="F (g)" value={Math.round(result.fats_g)} color="fats" />
-              </div>
-
               <button
                 type="button"
-                onClick={handleSave}
-                disabled={saving}
-                className="w-full rounded-full bg-calorie text-calorie-foreground py-4 font-semibold hover:opacity-90 disabled:opacity-50 transition shadow-[var(--shadow-glow)]"
+                onClick={clearImage}
+                aria-label="Remove meal photo"
+                className="absolute top-3 right-3 p-2 bg-background/90 backdrop-blur-sm border border-border rounded-full shadow-md hover:bg-muted transition"
               >
-                {saving ? "Saving..." : "Add to Today's Log"}
+                <X className="h-4 w-4" />
               </button>
             </motion.div>
-          )}
+          </div>
+
+          <div className="w-full space-y-4">
+            {error && <p className="text-sm text-center text-destructive">{error}</p>}
+
+            {!result ? (
+              <button
+                type="button"
+                onClick={handleScan}
+                disabled={analyzing}
+                className="w-full flex items-center justify-center gap-2 rounded-full bg-calorie text-calorie-foreground py-4 font-semibold hover:opacity-90 disabled:opacity-50 transition shadow-[var(--shadow-glow)]"
+              >
+                {analyzing ? (
+                  <>
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                    Analyzing...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="h-5 w-5" />
+                    Analyze with AI
+                  </>
+                )}
+              </button>
+            ) : (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="rounded-3xl bg-card border border-border p-4 sm:p-5 space-y-4 shadow-[var(--shadow-soft)]"
+              >
+                <div>
+                  <div className="text-xs uppercase tracking-widest text-muted-foreground">Detected</div>
+                  <div className="font-display text-xl font-semibold break-words">{result.name}</div>
+                  <div className="text-xs text-muted-foreground">
+                    {result.portion} &middot; confidence: {result.confidence}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 text-center">
+                  <Stat label="kcal" value={Math.round(result.calories)} color="calorie" />
+                  <Stat label="P (g)" value={Math.round(result.protein_g)} color="protein" />
+                  <Stat label="C (g)" value={Math.round(result.carbs_g)} color="carbs" />
+                  <Stat label="F (g)" value={Math.round(result.fats_g)} color="fats" />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleSave}
+                  disabled={saving}
+                  className="w-full rounded-full bg-calorie text-calorie-foreground py-4 font-semibold hover:opacity-90 disabled:opacity-50 transition shadow-[var(--shadow-glow)]"
+                >
+                  {saving ? "Saving..." : "Add to Today's Log"}
+                </button>
+              </motion.div>
+            )}
+          </div>
         </div>
       )}
     </div>

@@ -40,29 +40,31 @@ export function Auth({ onSignIn, onBack }: { onSignIn: (user: any) => void, onBa
 
   if (pendingUser) {
     return (
-      <ProfileGoalsWizard
-        userId={pendingUser.id}
-        onDone={async () => {
-          onSignIn(pendingUser);
-        }}
-      />
+      <div className="min-h-dvh w-full flex items-center justify-center px-4 sm:px-6 py-8 pt-safe pb-safe">
+        <ProfileGoalsWizard
+          userId={pendingUser.id}
+          onDone={async () => {
+            onSignIn(pendingUser);
+          }}
+        />
+      </div>
     );
   }
 
   return (
-    <div className="flex items-center justify-center min-h-[80vh] px-5">
+    <div className="flex items-center justify-center min-h-dvh w-full px-4 sm:px-6 py-8 pt-safe pb-safe">
       <motion.div 
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4 }}
         className="w-full max-w-md flex flex-col items-center"
       >
-        <button onClick={onBack} className="flex items-center gap-3 mb-8 hover:opacity-80 transition">
-          <div className="w-10 h-10 rounded-full bg-calorie shadow-[var(--shadow-glow)] flex items-center justify-center" />
+        <button onClick={onBack} className="flex items-center gap-3 mb-6 sm:mb-8 hover:opacity-80 transition">
+          <div className="w-10 h-10 rounded-full bg-calorie shadow-[var(--shadow-glow)] flex items-center justify-center shrink-0" />
           <span className="font-display text-2xl font-bold">Macro</span>
         </button>
 
-        <h1 className="font-display text-4xl font-bold text-foreground mb-3 text-center">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-2 sm:mb-3 text-center">
           {isSignUp ? "Create an account" : "Welcome back"}
         </h1>
         <p className="text-muted-foreground text-center mb-6">
@@ -115,7 +117,8 @@ export function Auth({ onSignIn, onBack }: { onSignIn: (user: any) => void, onBa
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors focus:outline-none"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-muted-foreground hover:text-foreground transition-colors focus:outline-none"
               >
                 {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
               </button>

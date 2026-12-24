@@ -88,9 +88,9 @@ export function ProgressView({ userId }: ProgressViewProps) {
   const delta = latest && first ? Number((latest.weight_kg - first.weight_kg).toFixed(1)) : 0;
 
   return (
-    <div className="mx-auto max-w-2xl pt-2 space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="w-full pt-1 space-y-5 sm:space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div>
-        <h1 className="font-display text-2xl font-semibold">Progress</h1>
+        <h1 className="font-display text-2xl sm:text-3xl font-bold">Progress</h1>
         <p className="text-sm text-muted-foreground mt-1">Track your weight over time.</p>
       </div>
 
@@ -106,11 +106,11 @@ export function ProgressView({ userId }: ProgressViewProps) {
         </div>
       )}
 
-      <div className="rounded-3xl bg-card border border-border p-5 shadow-[var(--shadow-soft)]">
-        <div className="flex items-baseline justify-between mb-4">
+      <div className="rounded-3xl bg-card border border-border p-4 sm:p-6 shadow-[var(--shadow-soft)]">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
           <div>
             <div className="text-xs uppercase tracking-widest text-muted-foreground">Current</div>
-            <div className="font-display text-3xl font-semibold tabular-nums">
+            <div className="font-display text-2xl sm:text-3xl font-semibold tabular-nums">
               {latest ? `${formatWeight(latest.weight_kg)} kg` : "-"}
             </div>
           </div>
@@ -126,7 +126,7 @@ export function ProgressView({ userId }: ProgressViewProps) {
           )}
         </div>
 
-        <div className="h-56">
+        <div className="h-52 sm:h-64 lg:h-72">
           {loading ? (
             <div className="h-full flex items-center justify-center text-sm text-muted-foreground">
               Loading progress...
@@ -141,7 +141,7 @@ export function ProgressView({ userId }: ProgressViewProps) {
         </div>
       </div>
 
-      <div className="rounded-2xl bg-card border border-border p-4 flex gap-2 shadow-[var(--shadow-soft)]">
+      <div className="rounded-2xl bg-card border border-border p-3.5 sm:p-4 flex flex-col sm:flex-row gap-2.5 shadow-[var(--shadow-soft)]">
         <input
           type="number"
           min={30}
@@ -156,7 +156,7 @@ export function ProgressView({ userId }: ProgressViewProps) {
           type="button"
           onClick={add}
           disabled={busy || weight === ""}
-          className="rounded-full bg-calorie px-6 text-sm font-medium text-calorie-foreground hover:opacity-90 disabled:opacity-50"
+          className="w-full sm:w-auto rounded-full bg-calorie px-6 py-3 sm:py-0 text-sm font-medium text-calorie-foreground hover:opacity-90 disabled:opacity-50 shrink-0"
         >
           {busy ? "Logging..." : "Log"}
         </button>
@@ -180,9 +180,10 @@ function WeightChart({ data }: { data: WeightLog[] }) {
   return (
     <svg
       viewBox="0 0 640 220"
+      preserveAspectRatio="xMidYMid meet"
       role="img"
       aria-label="Weight progress chart"
-      className="h-full w-full"
+      className="h-full w-full block"
       onPointerLeave={() => setActivePoint(null)}
     >
       {chart.yTicks.map((tick) => (

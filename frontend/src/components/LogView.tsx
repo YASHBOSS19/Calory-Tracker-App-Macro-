@@ -106,9 +106,9 @@ export function LogView({ userId, onLogAdded }: LogViewProps) {
   }
 
   return (
-    <div className="mx-auto max-w-2xl pt-2 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className="w-full pt-1 space-y-6 lg:space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div>
-        <h1 className="font-display text-2xl font-semibold">Log Food</h1>
+        <h1 className="font-display text-2xl sm:text-3xl font-bold">Log Food</h1>
         <p className="text-sm text-muted-foreground mt-1">Search common foods or add custom entries.</p>
       </div>
 
@@ -124,99 +124,101 @@ export function LogView({ userId, onLogAdded }: LogViewProps) {
         </div>
       )}
 
-      <div>
-        <label htmlFor="search" className="text-sm font-medium">
-          Search foods
-        </label>
-        <input
-          id="search"
-          placeholder="banana, chicken..."
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          className="mt-1.5 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-calorie/50"
-        />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div className="lg:col-span-7 min-w-0">
+          <label htmlFor="search" className="text-sm font-medium">
+            Search foods
+          </label>
+          <input
+            id="search"
+            placeholder="banana, chicken..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            className="mt-1.5 w-full rounded-xl border border-border bg-card px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-calorie/50"
+          />
 
-        <ul className="mt-3 space-y-2">
-          {filteredFoods.map((food) => (
-            <li
-              key={food.name}
-              className="flex items-center justify-between gap-4 rounded-2xl bg-card border border-border p-4"
-            >
-              <div className="min-w-0">
-                <div className="font-medium truncate">{food.name}</div>
-                <div className="text-xs text-muted-foreground mt-0.5">
-                  {food.portion} - {food.calories} kcal - P {food.protein_g}g - C {food.carbs_g}g - F{" "}
-                  {food.fats_g}g
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => quickAdd(food)}
-                disabled={busyFood !== null}
-                className="shrink-0 rounded-full bg-calorie px-4 py-2 text-xs font-medium text-calorie-foreground hover:opacity-90 disabled:opacity-50"
+          <ul className="mt-3 space-y-2">
+            {filteredFoods.map((food) => (
+              <li
+                key={food.name}
+                className="flex items-center justify-between gap-3 rounded-2xl bg-card border border-border p-3.5 sm:p-4"
               >
-                {busyFood === food.name ? "Adding..." : "Add"}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <form onSubmit={submit} className="rounded-3xl bg-card border border-border p-5 space-y-3">
-        <div className="font-display text-lg font-semibold">Custom entry</div>
-        <input
-          placeholder="Food name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-          className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-calorie/50"
-        />
-        <div className="grid grid-cols-4 gap-2">
-          <input
-            placeholder="kcal"
-            type="number"
-            min={0}
-            value={calories}
-            onChange={(e) => setCalories(e.target.value === "" ? "" : Number(e.target.value))}
-            required
-            className="min-w-0 rounded-xl border border-border bg-background px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-calorie/50"
-          />
-          <input
-            placeholder="P (g)"
-            type="number"
-            min={0}
-            step="0.1"
-            value={protein}
-            onChange={(e) => setProtein(e.target.value === "" ? "" : Number(e.target.value))}
-            className="min-w-0 rounded-xl border border-border bg-background px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-calorie/50"
-          />
-          <input
-            placeholder="C (g)"
-            type="number"
-            min={0}
-            step="0.1"
-            value={carbs}
-            onChange={(e) => setCarbs(e.target.value === "" ? "" : Number(e.target.value))}
-            className="min-w-0 rounded-xl border border-border bg-background px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-calorie/50"
-          />
-          <input
-            placeholder="F (g)"
-            type="number"
-            min={0}
-            step="0.1"
-            value={fats}
-            onChange={(e) => setFats(e.target.value === "" ? "" : Number(e.target.value))}
-            className="min-w-0 rounded-xl border border-border bg-background px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-calorie/50"
-          />
+                <div className="min-w-0">
+                  <div className="font-medium truncate">{food.name}</div>
+                  <div className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
+                    {food.portion} &middot; {food.calories} kcal &middot; P {food.protein_g}g &middot; C {food.carbs_g}g &middot; F{" "}
+                    {food.fats_g}g
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => quickAdd(food)}
+                  disabled={busyFood !== null}
+                  className="shrink-0 rounded-full bg-calorie px-4 py-2 text-xs font-medium text-calorie-foreground hover:opacity-90 disabled:opacity-50"
+                >
+                  {busyFood === food.name ? "Adding..." : "Add"}
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
-        <button
-          type="submit"
-          disabled={busyCustom}
-          className="w-full rounded-full h-11 bg-calorie text-calorie-foreground font-medium hover:opacity-90 disabled:opacity-50"
-        >
-          {busyCustom ? "Adding..." : "Add to Log"}
-        </button>
-      </form>
+
+        <form onSubmit={submit} className="lg:col-span-5 lg:sticky lg:top-8 rounded-3xl bg-card border border-border p-4 sm:p-5 space-y-3 shadow-[var(--shadow-soft)]">
+          <div className="font-display text-lg font-semibold">Custom entry</div>
+          <input
+            placeholder="Food name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+            className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-calorie/50"
+          />
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 sm:gap-3">
+            <input
+              placeholder="kcal"
+              type="number"
+              min={0}
+              value={calories}
+              onChange={(e) => setCalories(e.target.value === "" ? "" : Number(e.target.value))}
+              required
+              className="min-w-0 rounded-xl border border-border bg-background px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-calorie/50"
+            />
+            <input
+              placeholder="P (g)"
+              type="number"
+              min={0}
+              step="0.1"
+              value={protein}
+              onChange={(e) => setProtein(e.target.value === "" ? "" : Number(e.target.value))}
+              className="min-w-0 rounded-xl border border-border bg-background px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-calorie/50"
+            />
+            <input
+              placeholder="C (g)"
+              type="number"
+              min={0}
+              step="0.1"
+              value={carbs}
+              onChange={(e) => setCarbs(e.target.value === "" ? "" : Number(e.target.value))}
+              className="min-w-0 rounded-xl border border-border bg-background px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-calorie/50"
+            />
+            <input
+              placeholder="F (g)"
+              type="number"
+              min={0}
+              step="0.1"
+              value={fats}
+              onChange={(e) => setFats(e.target.value === "" ? "" : Number(e.target.value))}
+              className="min-w-0 rounded-xl border border-border bg-background px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-calorie/50"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={busyCustom}
+            className="w-full rounded-full h-11 bg-calorie text-calorie-foreground font-medium hover:opacity-90 disabled:opacity-50"
+          >
+            {busyCustom ? "Adding..." : "Add to Log"}
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

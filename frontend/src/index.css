@@ -128,6 +128,8 @@
     background: var(--color-background); 
     color: var(--color-foreground);
     min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
   }
   body {
     font-family: var(--font-sans);
@@ -148,9 +150,21 @@
     inset: 0;
     pointer-events: none;
     box-shadow: inset 0 0 120px rgba(59, 130, 246, 0.2);
-    z-index: 50;
+    z-index: 40;
   }
   .dark .bg-vignette::before {
     box-shadow: inset 0 0 120px rgba(59, 130, 246, 0.08);
+  }
+  .pb-safe {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pl-safe {
+    padding-left: env(safe-area-inset-left);
+  }
+  .pr-safe {
+    padding-right: env(safe-area-inset-right);
   }
 }

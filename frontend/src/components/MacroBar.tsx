@@ -5,10 +5,10 @@ export function MacroBar({
 }: { label: string; value: number; goal: number; color: "protein" | "carbs" | "fats" }) {
   const pct = goal > 0 ? Math.min(1, value / goal) : 0;
   return (
-    <div className="rounded-[2rem] bg-card p-6 shadow-[var(--shadow-soft)] border border-border flex flex-col justify-center">
-      <div className="flex items-center justify-between mb-3">
-        <span className="text-base font-semibold text-foreground">{label}</span>
-        <span className="text-sm font-medium text-muted-foreground tabular-nums">
+    <div className="rounded-3xl bg-card p-4 sm:p-5 shadow-[var(--shadow-soft)] border border-border flex flex-col justify-center min-w-0">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 mb-2.5 sm:mb-3">
+        <span className="text-sm sm:text-base font-semibold text-foreground">{label}</span>
+        <span className="text-xs sm:text-sm font-medium text-muted-foreground tabular-nums whitespace-nowrap">
           {Math.round(value)} / {goal} g
         </span>
       </div>

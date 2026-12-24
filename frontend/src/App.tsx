@@ -28,11 +28,21 @@ const DEFAULT_GOALS: Goals = {
   tdee: 2000,
 };
 
+const NAV_ITEMS = [
+  { id: "dashboard", label: "Home", Icon: Home },
+  { id: "scan", label: "Scan", Icon: Camera },
+  { id: "log", label: "Log", Icon: List },
+  { id: "progress", label: "Progress", Icon: TrendingUp },
+  { id: "settings", label: "Settings", Icon: Settings },
+] as const;
+
+type ViewId = (typeof NAV_ITEMS)[number]["id"];
+
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState<any>(null);
   const [authView, setAuthView] = useState<"landing" | "auth">("landing");
-  const [view, setView] = useState<"dashboard" | "scan" | "log" | "progress" | "settings">("dashboard");
+  const [view, setView] = useState<ViewId>("dashboard");
   const [logs, setLogs] = useState<Log[]>([]);
   const [waterMl, setWaterMl] = useState(0);
   const [addingWater, setAddingWater] = useState<number | null>(null);
@@ -136,103 +146,165 @@ export default function App() {
     { calories: 0, protein: 0, carbs: 0, fats: 0 }
   );
 
-  return (
-    <div className={`min-h-screen ${isAuthenticated || authView === "auth" ? "bg-vignette" : ""} ${isAuthenticated ? "pb-28" : ""}`}>
-      {/* Header - Only on unauthenticated now, authenticated has inline headers */}
-
-      <main className={isAuthenticated || authView === "auth" ? `mx-auto max-w-2xl px-5 ${isAuthenticated ? "pt-8" : "pt-0"}` : ""}>
-        {!isAuthenticated ? (
-          authView === "landing" ? (
+  if (!isAuthenticated) {
+    return (
+      <div className={`min-h-dvh overflow-x-clip ${authView === "auth" ? "bg-vignette" : ""}`}>
+        <main className="w-full">
+          {authView === "landing" ? (
             <Landing onGetStarted={() => setAuthView("auth")} onSignIn={() => setAuthView("auth")} />
           ) : (
-            <Auth 
+            <Auth
               onSignIn={(userData) => {
                 setUser(userData);
                 setIsAuthenticated(true);
-              }} 
-              onBack={() => setAuthView("landing")} 
+              }}
+              onBack={() => setAuthView("landing")}
             />
-          )
-        ) : (
-          <>
-            {view === "dashboard" && (
-              <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                <div className="flex justify-between items-start mb-4">
-                  <div>
-                    <p className="text-sm text-muted-foreground font-medium">Today</p>
-                    <h1 className="font-display text-4xl font-bold text-foreground">
-                      Hello{user?.full_name ? `, ${user.full_name.split(' ')[0]}` : ''}
-                    </h1>
-                  </div>
-                  <button onClick={() => setView("scan")} className="flex items-center gap-2 bg-calorie text-calorie-foreground px-4 py-2.5 rounded-full font-medium shadow-[var(--shadow-glow)] hover:opacity-90 transition">
-                    <Camera className="h-4 w-4" />
-                    <span className="text-sm">Scan Meal</span>
-                  </button>
-                </div>
+          )}
+        </main>
+      </div>
+    );
+  }
 
-                <div className="w-full mb-6">
-                  <CalorieRing consumed={totals.calories} goal={goals.calories} size={300} stroke={22} />
-                </div>
+  return (
+    <div className="min-h-dvh bg-vignette flex flex-col lg:flex-row overflow-x-clip">
+      {/* Desktop / Laptop Sidebar Navigation */}
+      <aside className="hidden lg:flex lg:flex-col w-60 xl:w-64 shrink-0 sticky top-0 h-dvh border-r border-border bg-card/70 backdrop-blur-md px-4 py-6 z-30">
+        <button
+          type="button"
+          onClick={() => setView("dashboard")}
+          className="flex items-center gap-3 px-3 mb-8 text-left hover:opacity-80 transition"
+        >
+          <div className="h-9 w-9 rounded-2xl bg-calorie shadow-[var(--shadow-glow)] shrink-0" />
+          <span className="font-display text-xl font-bold tracking-tight">Macro</span>
+        </button>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <MacroBar label="Protein" color="protein" value={totals.protein} goal={goals.protein} />
-              <MacroBar label="Carbs" color="carbs" value={totals.carbs} goal={goals.carbs} />
-              <MacroBar label="Fats" color="fats" value={totals.fats} goal={goals.fats} />
+        <nav className="flex-1 flex flex-col gap-1.5" aria-label="Primary navigation">
+          {NAV_ITEMS.map(({ id, label, Icon }) => {
+            const active = view === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setView(id)}
+                aria-current={active ? "page" : undefined}
+                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-medium transition ${
+                  active
+                    ? "bg-calorie/10 text-calorie"
+                    : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+                }`}
+              >
+                <Icon className="h-5 w-5 shrink-0" />
+                <span>{label}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="pt-4 mt-4 border-t border-border px-3 min-w-0">
+          <div className="text-sm font-semibold text-foreground truncate">
+            {user?.full_name || "Account"}
+          </div>
+          <div className="text-xs text-muted-foreground truncate mt-0.5">
+            {user?.email || ""}
+          </div>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 min-w-0 w-full mx-auto max-w-2xl md:max-w-3xl lg:max-w-5xl xl:max-w-6xl px-4 sm:px-6 lg:px-8 xl:px-10 pt-5 sm:pt-8 lg:pt-10 pb-[calc(5.75rem+env(safe-area-inset-bottom))] lg:pb-12 pt-safe">
+        {view === "dashboard" && (
+          <div className="space-y-5 sm:space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-xs sm:text-sm text-muted-foreground font-medium">Today</p>
+                <h1 className="font-display text-3xl sm:text-4xl font-bold text-foreground truncate">
+                  Hello{user?.full_name ? `, ${user.full_name.split(" ")[0]}` : ""}
+                </h1>
+              </div>
+              <button
+                type="button"
+                onClick={() => setView("scan")}
+                className="flex items-center gap-2 bg-calorie text-calorie-foreground px-4 py-2.5 rounded-full font-medium shadow-[var(--shadow-glow)] hover:opacity-90 transition shrink-0"
+              >
+                <Camera className="h-4 w-4 shrink-0" />
+                <span className="text-sm">Scan Meal</span>
+              </button>
             </div>
 
-            {/* Water Card */}
-            <div className="bg-card border border-border p-6 rounded-[2rem] shadow-[var(--shadow-soft)] mt-6">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <Droplet className="h-5 w-5 text-water" />
-                  <span className="font-semibold text-foreground">Water</span>
-                </div>
-                <span className="text-sm font-medium text-muted-foreground">{waterMl} ml</span>
+            {/* Responsive Dashboard Grid: stacked on phones/tablets, 2-column on laptops/desktops */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+              <div className="lg:col-span-6 xl:col-span-5 min-w-0">
+                <CalorieRing consumed={totals.calories} goal={goals.calories} size={300} stroke={22} />
               </div>
-              <div className="grid grid-cols-3 gap-3">
-                {[250, 500, 750].map((ml) => (
-                  <button
-                    key={ml}
-                    onClick={() => addWater(ml)}
-                    disabled={addingWater !== null}
-                    className="py-3 rounded-full border border-border text-xs font-medium hover:bg-muted/50 disabled:opacity-50 transition"
-                  >
-                    {addingWater === ml ? "Adding..." : `+${ml} ml`}
-                  </button>
-                ))}
+
+              <div className="lg:col-span-6 xl:col-span-7 flex flex-col gap-4 sm:gap-5 min-w-0 justify-between">
+                <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3.5 sm:gap-4">
+                  <MacroBar label="Protein" color="protein" value={totals.protein} goal={goals.protein} />
+                  <MacroBar label="Carbs" color="carbs" value={totals.carbs} goal={goals.carbs} />
+                  <MacroBar label="Fats" color="fats" value={totals.fats} goal={goals.fats} />
+                </div>
+
+                {/* Water Card */}
+                <div className="bg-card border border-border p-4 sm:p-5 lg:p-6 rounded-3xl shadow-[var(--shadow-soft)]">
+                  <div className="flex items-center justify-between gap-2 mb-3.5 sm:mb-4">
+                    <div className="flex items-center gap-2">
+                      <Droplet className="h-5 w-5 text-water shrink-0" />
+                      <span className="font-semibold text-foreground">Water</span>
+                    </div>
+                    <span className="text-sm font-medium text-muted-foreground tabular-nums">{waterMl} ml</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                    {[250, 500, 750].map((ml) => (
+                      <button
+                        key={ml}
+                        type="button"
+                        onClick={() => addWater(ml)}
+                        disabled={addingWater !== null}
+                        className="py-2.5 sm:py-3 px-2 rounded-full border border-border text-xs font-medium hover:bg-muted/50 disabled:opacity-50 transition whitespace-nowrap"
+                      >
+                        {addingWater === ml ? "Adding..." : `+${ml} ml`}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 
             {/* Today's Log */}
-            <div className="mt-8">
-              <div className="flex items-center justify-between mb-4 px-2">
-                <h3 className="font-display text-xl font-bold">Today's Log</h3>
-                <button onClick={() => setView("log")} className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition">
+            <div className="pt-1 sm:pt-2">
+              <div className="flex items-center justify-between mb-3.5 sm:mb-4 px-1">
+                <h3 className="font-display text-lg sm:text-xl font-bold">Today's Log</h3>
+                <button
+                  type="button"
+                  onClick={() => setView("log")}
+                  className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground transition"
+                >
                   <Plus className="h-4 w-4" /> Add
                 </button>
               </div>
               {logs.length === 0 ? (
-                <div className="bg-card border border-border p-8 rounded-[2rem] shadow-[var(--shadow-soft)] text-center text-sm text-muted-foreground">
+                <div className="bg-card border border-border p-6 sm:p-8 rounded-3xl shadow-[var(--shadow-soft)] text-center text-sm text-muted-foreground">
                   No meals logged yet today. Tap <span className="text-calorie font-medium">Scan Meal</span> to begin.
                 </div>
               ) : (
-                <ul className="space-y-2">
+                <ul className="grid grid-cols-1 xl:grid-cols-2 gap-2.5 sm:gap-3">
                   {logs.map((log) => (
                     <li
                       key={log.id}
-                      className="bg-card border border-border p-4 rounded-2xl shadow-[var(--shadow-soft)] flex items-center gap-3"
+                      className="bg-card border border-border p-3.5 sm:p-4 rounded-2xl shadow-[var(--shadow-soft)] flex items-center gap-3 min-w-0"
                     >
                       {log.image_url ? (
-                        <img src={log.image_url} alt={log.name} className="h-12 w-12 rounded-xl object-cover" />
+                        <img src={log.image_url} alt={log.name} className="h-12 w-12 rounded-xl object-cover shrink-0" />
                       ) : (
-                        <div className="h-12 w-12 rounded-xl bg-muted flex items-center justify-center text-muted-foreground">
+                        <div className="h-12 w-12 rounded-xl bg-muted flex items-center justify-center text-muted-foreground shrink-0">
                           <Flame className="h-5 w-5" />
                         </div>
                       )}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-baseline justify-between gap-2">
                           <span className="font-medium truncate">{log.name || "Unknown meal"}</span>
-                          <span className="font-display tabular-nums shrink-0">{Math.round(log.calories || 0)} kcal</span>
+                          <span className="font-display tabular-nums shrink-0 text-sm sm:text-base">{Math.round(log.calories || 0)} kcal</span>
                         </div>
                         <div className="text-xs text-muted-foreground mt-0.5 truncate">
                           P {Math.round(log.protein_g || 0)}g - C {Math.round(log.carbs_g || 0)}g - F {Math.round(log.fats_g || 0)}g
@@ -258,16 +330,12 @@ export default function App() {
           </div>
         )}
 
-        {view === "log" && (
-          <LogView userId={user?.id} onLogAdded={fetchLogs} />
-        )}
+        {view === "log" && <LogView userId={user?.id} onLogAdded={fetchLogs} />}
 
-        {view === "progress" && (
-          <ProgressView userId={user?.id} />
-        )}
+        {view === "progress" && <ProgressView userId={user?.id} />}
 
         {view === "settings" && (
-          <SettingsView 
+          <SettingsView
             user={user}
             goals={goals}
             onSettingsSaved={fetchSettings}
@@ -279,69 +347,38 @@ export default function App() {
               setGoals(DEFAULT_GOALS);
               setAuthView("landing");
               setView("dashboard");
-            }} 
+            }}
             theme={theme}
-            onToggleTheme={() => setTheme(t => t === "light" ? "dark" : "light")}
+            onToggleTheme={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
           />
         )}
-      </>
-    )}
       </main>
 
-      {/* Bottom Navigation */}
-      {isAuthenticated && (
-        <nav className="fixed bottom-0 left-0 right-0 bg-background/90 backdrop-blur-md border-t border-border pb-safe pt-3 pb-4 px-6 sm:px-12 flex items-center justify-between z-50 max-w-xl mx-auto">
-          <button
-            onClick={() => setView("dashboard")}
-            className={`flex flex-col items-center gap-1.5 p-2 transition ${
-              view === "dashboard" ? "text-calorie" : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Home className="h-6 w-6" />
-            <span className="text-[10px] font-medium">Home</span>
-          </button>
-
-          <button
-            onClick={() => setView("scan")}
-            className={`flex flex-col items-center gap-1.5 p-2 transition ${
-              view === "scan" ? "text-calorie" : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Camera className="h-6 w-6" />
-            <span className="text-[10px] font-medium">Scan</span>
-          </button>
-
-          <button
-            onClick={() => setView("log")}
-            className={`flex flex-col items-center gap-1.5 p-2 transition ${
-              view === "log" ? "text-calorie" : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <List className="h-6 w-6" />
-            <span className="text-[10px] font-medium">Log</span>
-          </button>
-
-          <button
-            onClick={() => setView("progress")}
-            className={`flex flex-col items-center gap-1.5 p-2 transition ${
-              view === "progress" ? "text-calorie" : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <TrendingUp className="h-6 w-6" />
-            <span className="text-[10px] font-medium">Progress</span>
-          </button>
-
-          <button
-            onClick={() => setView("settings")}
-            className={`flex flex-col items-center gap-1.5 p-2 transition ${
-              view === "settings" ? "text-calorie" : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Settings className="h-6 w-6" />
-            <span className="text-[10px] font-medium">Settings</span>
-          </button>
-        </nav>
-      )}
+      {/* Mobile / Tablet Bottom Navigation */}
+      <nav
+        className="lg:hidden fixed bottom-0 inset-x-0 bg-background/90 backdrop-blur-md border-t border-border pt-2 pb-safe z-50"
+        aria-label="Mobile navigation"
+      >
+        <div className="max-w-2xl mx-auto px-2 sm:px-6 flex items-center justify-around">
+          {NAV_ITEMS.map(({ id, label, Icon }) => {
+            const active = view === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setView(id)}
+                aria-current={active ? "page" : undefined}
+                className={`flex flex-col items-center gap-1 py-1.5 px-2.5 sm:px-4 rounded-xl transition min-w-[3.25rem] ${
+                  active ? "text-calorie" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                <span className="text-[10px] sm:text-[11px] font-medium leading-none">{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 }
