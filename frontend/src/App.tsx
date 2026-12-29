@@ -11,6 +11,7 @@ import { Auth } from "./components/Auth";
 import { LogView } from "./components/LogView";
 import { ProgressView } from "./components/ProgressView";
 import { SettingsView } from "./components/SettingsView";
+import { PageHeader } from "./components/PageHeader";
 
 type Goals = {
   calories: number;
@@ -212,25 +213,24 @@ export default function App() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 w-full mx-auto max-w-2xl md:max-w-3xl lg:max-w-5xl xl:max-w-6xl px-4 sm:px-6 lg:px-8 xl:px-10 pt-5 sm:pt-8 lg:pt-10 pb-[calc(5.75rem+env(safe-area-inset-bottom))] lg:pb-12 pt-safe">
+      <main className="flex-1 min-w-0 w-full mx-auto max-w-2xl md:max-w-3xl lg:max-w-5xl xl:max-w-6xl px-4 sm:px-6 lg:px-8 xl:px-10 pt-[calc(1.75rem+env(safe-area-inset-top))] sm:pt-[calc(2.5rem+env(safe-area-inset-top))] lg:pt-[calc(3rem+env(safe-area-inset-top))] pb-[calc(5.75rem+env(safe-area-inset-bottom))] lg:pb-12">
         {view === "dashboard" && (
-          <div className="space-y-5 sm:space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="min-w-0">
-                <p className="text-xs sm:text-sm text-muted-foreground font-medium">Today</p>
-                <h1 className="font-display text-3xl sm:text-4xl font-bold text-foreground truncate">
-                  Hello{user?.full_name ? `, ${user.full_name.split(" ")[0]}` : ""}
-                </h1>
-              </div>
-              <button
-                type="button"
-                onClick={() => setView("scan")}
-                className="flex items-center gap-2 bg-calorie text-calorie-foreground px-4 py-2.5 rounded-full font-medium shadow-[var(--shadow-glow)] hover:opacity-90 transition shrink-0"
-              >
-                <Camera className="h-4 w-4 shrink-0" />
-                <span className="text-sm">Scan Meal</span>
-              </button>
-            </div>
+          <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <PageHeader
+              eyebrow={`Today · ${new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}`}
+              title={`Hello${user?.full_name ? `, ${user.full_name.split(" ")[0]}` : ""}`}
+              subtitle="Here's your daily calorie and macro balance."
+              action={
+                <button
+                  type="button"
+                  onClick={() => setView("scan")}
+                  className="flex items-center gap-2 bg-calorie text-calorie-foreground px-4 sm:px-5 py-2.5 rounded-full font-medium shadow-[var(--shadow-glow)] hover:opacity-90 active:scale-[0.98] transition shrink-0"
+                >
+                  <Camera className="h-4 w-4 shrink-0" />
+                  <span className="text-sm">Scan Meal</span>
+                </button>
+              }
+            />
 
             {/* Responsive Dashboard Grid: stacked on phones/tablets, 2-column on laptops/desktops */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { API_BASE } from "../lib/api";
+import { PageHeader } from "./PageHeader";
 
 const QUICK_FOODS = [
   { name: "Banana", portion: "1 medium", calories: 105, protein_g: 1.3, carbs_g: 27, fats_g: 0.4 },
@@ -106,11 +107,12 @@ export function LogView({ userId, onLogAdded }: LogViewProps) {
   }
 
   return (
-    <div className="w-full pt-1 space-y-6 lg:space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold">Log Food</h1>
-        <p className="text-sm text-muted-foreground mt-1">Search common foods or add custom entries.</p>
-      </div>
+    <div className="w-full space-y-6 lg:space-y-7 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <PageHeader
+        eyebrow="Manual Entry"
+        title="Log Food"
+        subtitle="Search common foods or add custom nutrition entries."
+      />
 
       {(message || error) && (
         <div

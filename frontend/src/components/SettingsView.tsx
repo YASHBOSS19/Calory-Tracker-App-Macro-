@@ -2,6 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 import { LogOut, Moon, Sun } from "lucide-react";
 import { API_BASE } from "../lib/api";
+import { PageHeader } from "./PageHeader";
 
 type Activity = "sedentary" | "light" | "moderate" | "active" | "very_active";
 type Goal = "lose" | "maintain" | "gain";
@@ -73,8 +74,12 @@ export function SettingsView({
   }
 
   return (
-    <div className="w-full pt-1 space-y-5 sm:space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <h1 className="font-display text-2xl sm:text-3xl font-bold">Settings</h1>
+    <div className="w-full space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <PageHeader
+        eyebrow="Preferences"
+        title="Settings"
+        subtitle="Manage your account, daily targets, and appearance."
+      />
 
       {message && (
         <div className="rounded-2xl border border-calorie/20 bg-calorie/10 px-4 py-3 text-sm text-foreground">

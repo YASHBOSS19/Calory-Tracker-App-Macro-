@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { API_BASE } from "../lib/api";
+import { PageHeader } from "./PageHeader";
 
 type WeightLog = {
   id: number;
@@ -88,11 +89,12 @@ export function ProgressView({ userId }: ProgressViewProps) {
   const delta = latest && first ? Number((latest.weight_kg - first.weight_kg).toFixed(1)) : 0;
 
   return (
-    <div className="w-full pt-1 space-y-5 sm:space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold">Progress</h1>
-        <p className="text-sm text-muted-foreground mt-1">Track your weight over time.</p>
-      </div>
+    <div className="w-full space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <PageHeader
+        eyebrow="Trends"
+        title="Progress"
+        subtitle="Track your bodyweight and momentum over time."
+      />
 
       {(message || error) && (
         <div

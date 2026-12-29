@@ -40,7 +40,7 @@ export function Auth({ onSignIn, onBack }: { onSignIn: (user: any) => void, onBa
 
   if (pendingUser) {
     return (
-      <div className="min-h-dvh w-full flex items-center justify-center px-4 sm:px-6 py-8 pt-safe pb-safe">
+      <div className="min-h-dvh w-full flex items-center justify-center px-4 sm:px-6 pt-[calc(2rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))]">
         <ProfileGoalsWizard
           userId={pendingUser.id}
           onDone={async () => {
@@ -52,7 +52,7 @@ export function Auth({ onSignIn, onBack }: { onSignIn: (user: any) => void, onBa
   }
 
   return (
-    <div className="flex items-center justify-center min-h-dvh w-full px-4 sm:px-6 py-8 pt-safe pb-safe">
+    <div className="flex items-center justify-center min-h-dvh w-full px-4 sm:px-6 pt-[calc(2rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))]">
       <motion.div 
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}

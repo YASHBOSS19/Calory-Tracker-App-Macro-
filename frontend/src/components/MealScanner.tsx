@@ -3,6 +3,7 @@ import axios from "axios";
 import { Camera, Loader2, Sparkles, Upload, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { API_BASE } from "../lib/api";
+import { PageHeader } from "./PageHeader";
 
 type AnalysisResult = {
   name: string;
@@ -92,13 +93,14 @@ export function MealScanner({ onScanComplete, userId }: MealScannerProps) {
   };
 
   return (
-    <div className="flex flex-col items-center w-full max-w-md lg:max-w-3xl mx-auto mt-2 sm:mt-4">
-      <div className="text-center mb-6 sm:mb-8">
-        <h2 className="font-display text-2xl sm:text-3xl font-bold mb-2">Scan a Meal</h2>
-        <p className="text-muted-foreground text-sm">
-          Upload or take a photo and AI will estimate the nutrition.
-        </p>
-      </div>
+    <div className="w-full space-y-6">
+      <PageHeader
+        eyebrow="AI Vision"
+        title="Scan a Meal"
+        subtitle="Upload or take a photo and AI will estimate calories and macros."
+      />
+
+      <div className="flex flex-col items-center w-full max-w-md lg:max-w-3xl mx-auto pt-1 sm:pt-2">
 
       {!preview ? (
         <div className="w-full max-w-lg">
@@ -199,6 +201,7 @@ export function MealScanner({ onScanComplete, userId }: MealScannerProps) {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
