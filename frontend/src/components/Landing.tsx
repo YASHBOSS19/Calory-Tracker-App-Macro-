@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { HeroScene3D } from "./HeroScene3D";
+import { Footer } from "./Footer";
 
 type LandingProps = {
   onGetStarted: () => void;
@@ -314,18 +315,11 @@ export function Landing({ onGetStarted, onSignIn }: LandingProps) {
         </section>
       </main>
 
-      {/* Clean footer */}
-      <footer className="border-t border-border/60 pb-safe">
-        <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-7 text-xs text-muted-foreground">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-calorie" />
-            <span className="font-display font-semibold text-foreground">Macro</span>
-            <span>&middot;</span>
-            <span>Meal Vision Quest</span>
-          </div>
-          <span>AI calorie &amp; macro tracking &middot; Built for clarity</span>
-        </div>
-      </footer>
+      <Footer
+        variant="landing"
+        onGetStarted={onGetStarted}
+        onSignIn={onSignIn}
+      />
     </div>
   );
 }

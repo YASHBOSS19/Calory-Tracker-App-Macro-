@@ -12,6 +12,7 @@ import { LogView } from "./components/LogView";
 import { ProgressView } from "./components/ProgressView";
 import { SettingsView } from "./components/SettingsView";
 import { PageHeader } from "./components/PageHeader";
+import { Footer } from "./components/Footer";
 
 type Goals = {
   calories: number;
@@ -213,7 +214,8 @@ export default function App() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 w-full mx-auto max-w-2xl md:max-w-3xl lg:max-w-5xl xl:max-w-6xl px-4 sm:px-6 lg:px-8 xl:px-10 pt-[calc(1.75rem+env(safe-area-inset-top))] sm:pt-[calc(2.5rem+env(safe-area-inset-top))] lg:pt-[calc(3rem+env(safe-area-inset-top))] pb-[calc(5.75rem+env(safe-area-inset-bottom))] lg:pb-12">
+      <main className="flex-1 flex flex-col min-w-0 w-full mx-auto max-w-2xl md:max-w-3xl lg:max-w-5xl xl:max-w-6xl px-4 sm:px-6 lg:px-8 xl:px-10 pt-[calc(1.75rem+env(safe-area-inset-top))] sm:pt-[calc(2.5rem+env(safe-area-inset-top))] lg:pt-[calc(3rem+env(safe-area-inset-top))] pb-[calc(5.75rem+env(safe-area-inset-bottom))] lg:pb-8">
+        <div className="flex-1">
         {view === "dashboard" && (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <PageHeader
@@ -352,6 +354,8 @@ export default function App() {
             onToggleTheme={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
           />
         )}
+        </div>
+        <Footer variant="app" activeView={view} onNavigate={setView} />
       </main>
 
       {/* Mobile / Tablet Bottom Navigation */}
