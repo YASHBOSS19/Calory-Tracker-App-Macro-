@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 
 type AppView = "dashboard" | "scan" | "log" | "progress" | "settings";
@@ -26,6 +27,7 @@ const APP_LINKS: { id: AppView; label: string }[] = [
 
 export function Footer(props: FooterProps) {
   const year = new Date().getFullYear();
+  const prefersReducedMotion = useReducedMotion();
 
   if (props.variant === "app") {
     return (
@@ -72,7 +74,13 @@ export function Footer(props: FooterProps) {
 
   return (
     <footer className="border-t border-border/70 bg-card/35 pb-safe">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-8">
+      <motion.div
+        initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-8"
+      >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
           {/* Brand column */}
           <div className="md:col-span-5 max-w-sm">
@@ -174,7 +182,7 @@ export function Footer(props: FooterProps) {
             <ArrowUp className="h-3 w-3" />
           </button>
         </div>
-      </div>
+      </motion.div>
     </footer>
   );
 }

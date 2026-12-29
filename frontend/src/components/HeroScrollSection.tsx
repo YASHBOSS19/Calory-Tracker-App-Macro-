@@ -232,13 +232,13 @@ export function HeroScrollSection({ onGetStarted }: HeroScrollSectionProps) {
       ref={sectionRef}
       aria-label="Macro hero"
       className={`relative bg-[#f8f9f3] dark:bg-background transition-colors ${
-        prefersReducedMotion ? "min-h-[calc(100dvh-4rem)]" : "h-[165svh] sm:h-[180svh]"
+        prefersReducedMotion ? "min-h-[100dvh]" : "h-[165svh] sm:h-[180svh]"
       }`}
     >
       <div
         className={`${
-          prefersReducedMotion ? "relative min-h-[calc(100dvh-4rem)]" : "sticky top-16 h-[calc(100dvh-4rem)]"
-        } w-full overflow-hidden flex flex-col justify-center bg-[#f8f9f3] dark:bg-background transition-colors`}
+          prefersReducedMotion ? "relative min-h-[100dvh]" : "sticky top-0 h-[100dvh]"
+        } w-full overflow-hidden flex flex-col justify-center pt-16 lg:pt-0 bg-[#f8f9f3] dark:bg-background transition-colors`}
       >
         {/* Full-bleed edge-to-edge 3D rings background canvas (zero box, zero border, zero blur) */}
         <div

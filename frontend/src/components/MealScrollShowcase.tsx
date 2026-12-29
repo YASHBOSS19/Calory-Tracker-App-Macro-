@@ -460,12 +460,12 @@ export function MealScrollShowcase() {
       aria-label="Interactive meal tracking scroll story"
       className="relative h-[380svh] sm:h-[410svh] border-t border-border/60 bg-[#f5f6f0] dark:bg-background text-[#0f172a] dark:text-foreground transition-colors"
     >
-      {/* Full-bleed sticky viewport — adapts seamlessly to light & dark appearance */}
-      <div className="sticky top-16 h-[calc(100dvh-4rem)] w-full overflow-hidden bg-[#f5f6f0] dark:bg-background transition-colors">
+      {/* Full-bleed sticky viewport — fills 100% of screen behind the transparent navbar */}
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#f5f6f0] dark:bg-background transition-colors">
         {/* SINGLE shared live scroll-scrubbed canvas:
             - Mobile/Tablet (< lg): full-width edge-to-edge top strip inside centered flex stack
             - Desktop (lg+): full-screen 100% edge-to-edge background layer behind left 3-point rail */}
-        <div className="relative z-10 h-full flex flex-col justify-center lg:block">
+        <div className="relative z-10 h-full flex flex-col justify-center pt-14 lg:pt-0 lg:block">
           <motion.div
             style={{ opacity: canvasOpacity }}
             className={`relative w-full aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:absolute lg:inset-0 lg:w-full lg:h-full transition-[filter] duration-300 dark:brightness-[0.68] dark:contrast-[1.08] dark:saturate-[1.12] ${
