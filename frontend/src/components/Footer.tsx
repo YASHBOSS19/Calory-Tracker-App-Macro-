@@ -93,10 +93,9 @@ export function Footer(props: FooterProps) {
               AI-powered calorie, macro, and hydration tracking designed for calm daily clarity across every screen size.
             </p>
 
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-background/80 px-3 py-1 text-[11px] font-medium text-muted-foreground">
-              <span className="h-1.5 w-1.5 rounded-full bg-protein" aria-hidden="true" />
+            <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               Meal Vision Quest
-            </div>
+            </p>
           </div>
 
           {/* Navigation columns */}
@@ -150,7 +149,7 @@ export function Footer(props: FooterProps) {
                 Platform
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-                <li>Gemini Vision AI</li>
+                <li>Smart photo analysis</li>
                 <li>Mifflin-St Jeor TDEE</li>
                 <li>Mobile &amp; desktop</li>
               </ul>
@@ -169,7 +168,7 @@ export function Footer(props: FooterProps) {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 py-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 transition shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 transition shrink-0"
           >
             Back to top
             <ArrowUp className="h-3 w-3" />

@@ -143,26 +143,26 @@ export function HeroScene3D() {
           {/* Extruded physical glass slab 2 (deepest card bevel) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[2rem] border border-border/80 bg-muted/65"
+            className="pointer-events-none absolute inset-0 rounded-lg border border-border/80 bg-muted/65"
             style={{ transform: "translateZ(-22px) translateY(8px)" }}
           />
 
           {/* Extruded physical glass slab 1 */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[2rem] border border-border bg-card/75 backdrop-blur-md"
+            className="pointer-events-none absolute inset-0 rounded-lg border border-border bg-card/75 backdrop-blur-md"
             style={{ transform: "translateZ(-11px) translateY(4px)" }}
           />
 
           {/* Core 3D frosted glass card */}
           <div
-            className="relative overflow-hidden rounded-[2rem] border border-border/90 bg-card/90 p-5 sm:p-6 shadow-[0_30px_80px_-28px_oklch(0.18_0.02_250/0.22)] backdrop-blur-2xl"
+            className="relative overflow-hidden rounded-lg border border-border/90 bg-card/92 p-5 sm:p-6 shadow-[0_30px_80px_-28px_oklch(0.18_0.02_250/0.22)] backdrop-blur-2xl"
             style={{ transform: "translateZ(0px)", transformStyle: "preserve-3d" }}
           >
             {/* Dynamic specular glare */}
             <motion.div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-[2rem]"
+              className="pointer-events-none absolute inset-0"
               style={{ background: glareBackground }}
             />
 
@@ -182,7 +182,7 @@ export function HeroScene3D() {
                   Today
                 </div>
               </div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-2.5 py-1 text-[10px] font-medium text-muted-foreground">
+              <div className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-background/85 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
                 <span className="h-1.5 w-1.5 rounded-full bg-protein" />
                 Live scan
               </div>
@@ -267,9 +267,9 @@ export function HeroScene3D() {
                       {macro.value}g
                     </span>
                   </div>
-                  <div className="mt-1.5 h-1.5 rounded-full bg-input overflow-hidden">
+                  <div className="mt-1.5 h-1 bg-input overflow-hidden">
                     <motion.div
-                      className="h-full rounded-full"
+                      className="h-full"
                       style={{ background: macro.color }}
                       initial={prefersReducedMotion ? { width: `${macro.pct}%` } : { width: 0 }}
                       animate={{ width: `${macro.pct}%` }}
@@ -284,13 +284,13 @@ export function HeroScene3D() {
           {/* Floating AI viewfinder corner brackets (plane +38px) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-2.5 sm:-inset-3.5 rounded-[2.4rem]"
+            className="pointer-events-none absolute -inset-2.5 sm:-inset-3.5"
             style={{ transform: "translateZ(38px)" }}
           >
-            <span className="absolute left-0 top-0 h-5 w-5 sm:h-6 sm:w-6 rounded-tl-xl border-l-2 border-t-2 border-calorie/70" />
-            <span className="absolute right-0 top-0 h-5 w-5 sm:h-6 sm:w-6 rounded-tr-xl border-r-2 border-t-2 border-calorie/70" />
-            <span className="absolute bottom-0 left-0 h-5 w-5 sm:h-6 sm:w-6 rounded-bl-xl border-b-2 border-l-2 border-calorie/70" />
-            <span className="absolute bottom-0 right-0 h-5 w-5 sm:h-6 sm:w-6 rounded-br-xl border-b-2 border-r-2 border-calorie/70" />
+            <span className="absolute left-0 top-0 h-5 w-5 sm:h-6 sm:w-6 border-l-2 border-t-2 border-calorie/75" />
+            <span className="absolute right-0 top-0 h-5 w-5 sm:h-6 sm:w-6 border-r-2 border-t-2 border-calorie/75" />
+            <span className="absolute bottom-0 left-0 h-5 w-5 sm:h-6 sm:w-6 border-b-2 border-l-2 border-calorie/75" />
+            <span className="absolute bottom-0 right-0 h-5 w-5 sm:h-6 sm:w-6 border-b-2 border-r-2 border-calorie/75" />
           </div>
 
           {/* Floating 3D detected meal chip (top right, plane +68px) */}
@@ -306,10 +306,10 @@ export function HeroScene3D() {
                 x: prefersReducedMotion ? 0 : chipShiftX,
                 y: prefersReducedMotion ? 0 : chipShiftY,
               }}
-              className="rounded-2xl border border-border/90 bg-card/90 px-3 py-2 sm:px-3.5 sm:py-2.5 shadow-[0_18px_40px_-14px_oklch(0.18_0.02_250/0.25)] backdrop-blur-xl"
+              className="rounded-md border border-border/90 bg-card/95 px-3 py-2 sm:px-3.5 sm:py-2.5 shadow-[0_18px_40px_-14px_oklch(0.18_0.02_250/0.25)] backdrop-blur-xl"
             >
               <div className="flex items-center gap-2">
-                <span className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-xl bg-calorie/12 text-calorie">
+                <span className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-sm bg-calorie/12 text-calorie">
                   <Sparkles className="h-3.5 w-3.5" />
                 </span>
                 <div className="leading-tight">
@@ -337,7 +337,7 @@ export function HeroScene3D() {
                 x: prefersReducedMotion ? 0 : chipShiftNegX,
                 y: prefersReducedMotion ? 0 : chipShiftY,
               }}
-              className="rounded-2xl border border-border/90 bg-card/90 px-3 py-2 shadow-[0_18px_40px_-14px_oklch(0.18_0.02_250/0.25)] backdrop-blur-xl"
+              className="rounded-md border border-border/90 bg-card/95 px-3 py-2 shadow-[0_18px_40px_-14px_oklch(0.18_0.02_250/0.25)] backdrop-blur-xl"
             >
               <div className="flex items-center gap-2.5 text-[10px] sm:text-[11px] font-medium tabular-nums text-foreground whitespace-nowrap">
                 <span className="inline-flex items-center gap-1">
@@ -368,7 +368,7 @@ export function HeroScene3D() {
               style={{
                 x: prefersReducedMotion ? 0 : chipShiftNegX,
               }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border/90 bg-card/90 px-3 py-1.5 text-[11px] font-medium tabular-nums text-foreground shadow-[0_16px_36px_-14px_oklch(0.18_0.02_250/0.22)] backdrop-blur-xl"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border/90 bg-card/95 px-3 py-1.5 text-[11px] font-medium tabular-nums text-foreground shadow-[0_16px_36px_-14px_oklch(0.18_0.02_250/0.22)] backdrop-blur-xl"
             >
               <Droplet className="h-3.5 w-3.5 text-water shrink-0" />
               1.5 L

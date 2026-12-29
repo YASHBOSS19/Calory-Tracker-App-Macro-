@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { HeroScene3D } from "./HeroScene3D";
+import { HeroScrollSection } from "./HeroScrollSection";
+import { MealScrollShowcase } from "./MealScrollShowcase";
 import { Footer } from "./Footer";
 
 type LandingProps = {
@@ -13,7 +14,7 @@ const FEATURES = [
     number: "01",
     title: "Vision scanning",
     description:
-      "Snap or upload a meal photo. Gemini Vision estimates portion size, calories, protein, carbs, and fats in seconds.",
+      "Snap or upload any meal photo to receive realistic estimates of portion size, calories, protein, carbs, and fats in seconds.",
     visual: <ScanGlyph />,
   },
   {
@@ -37,7 +38,7 @@ const STEPS = [
     step: "01",
     title: "Capture",
     description:
-      "Take a photo on your phone or upload from desktop. Images are processed in memory and never stored on disk.",
+      "Capture a photo on mobile or upload from desktop. Your photos are analyzed privately and never saved to our servers.",
   },
   {
     step: "02",
@@ -90,7 +91,7 @@ export function Landing({ onGetStarted, onSignIn }: LandingProps) {
             <button
               type="button"
               onClick={onGetStarted}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background hover:opacity-90 transition"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-md bg-foreground px-4 py-2 text-sm font-medium text-background hover:opacity-90 transition"
             >
               Get started
             </button>
@@ -99,93 +100,11 @@ export function Landing({ onGetStarted, onSignIn }: LandingProps) {
       </header>
 
       <main className="flex-1">
-        {/* Hero section */}
-        <section className="relative overflow-x-clip">
-          {/* Subtle architectural dot backdrop fading radially */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10"
-            style={{
-              backgroundImage:
-                "radial-gradient(color-mix(in oklab, var(--color-foreground) 9%, transparent) 1px, transparent 1px)",
-              backgroundSize: "28px 28px",
-              maskImage: "radial-gradient(ellipse 75% 65% at 50% 35%, black 15%, transparent 75%)",
-              WebkitMaskImage: "radial-gradient(ellipse 75% 65% at 50% 35%, black 15%, transparent 75%)",
-            }}
-          />
+        {/* Full-bleed scroll-animated 3D glass rings hero */}
+        <HeroScrollSection onGetStarted={onGetStarted} />
 
-          <div className="mx-auto grid max-w-6xl grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-8 px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24 lg:pt-20 lg:pb-28">
-            {/* Editorial copy */}
-            <div className="lg:col-span-6 text-center lg:text-left">
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-[var(--shadow-soft)] backdrop-blur"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-calorie" />
-                AI-Powered Nutrition Tracking
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-6 font-display text-4xl sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem] font-semibold tracking-[-0.035em] leading-[1.05] text-foreground"
-              >
-                Precision nutrition,
-                <br />
-                <span className="text-muted-foreground">from a single </span>
-                <span className="text-calorie">photo.</span>
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-5 sm:mt-6 mx-auto lg:mx-0 max-w-[44ch] text-base sm:text-lg leading-relaxed text-muted-foreground"
-              >
-                Point your camera at any meal. Macro estimates calories, protein, carbs, and fats in seconds — organized in clean daily rings.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-8 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3"
-              >
-                <button
-                  type="button"
-                  onClick={onGetStarted}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-calorie px-7 py-3.5 text-sm sm:text-base font-semibold text-calorie-foreground shadow-[var(--shadow-glow)] hover:opacity-95 active:scale-[0.98] transition"
-                >
-                  Start tracking free
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-                <a
-                  href="#how-it-works"
-                  className="inline-flex items-center justify-center rounded-full border border-border bg-card/70 px-6 py-3.5 text-sm sm:text-base font-medium text-foreground hover:bg-muted/60 transition backdrop-blur"
-                >
-                  See how it works
-                </a>
-              </motion.div>
-
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.32 }}
-                className="mt-7 text-xs text-muted-foreground tracking-wide"
-              >
-                Gemini Vision AI &middot; Mifflin-St Jeor targets &middot; Mobile, tablet &amp; desktop
-              </motion.p>
-            </div>
-
-            {/* 3D Interactive Showcase */}
-            <div className="lg:col-span-6 w-full">
-              <HeroScene3D />
-            </div>
-          </div>
-        </section>
+        {/* Scroll-linked meal breakdown animation */}
+        <MealScrollShowcase />
 
         {/* Minimal feature bento */}
         <section id="features" className="scroll-mt-20 border-t border-border/60 py-20 sm:py-24 lg:py-28">
@@ -201,7 +120,7 @@ export function Landing({ onGetStarted, onSignIn }: LandingProps) {
               </h2>
             </div>
 
-            <div className="mt-12 sm:mt-14 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-3 border-t border-border divide-y md:divide-y-0 md:divide-x divide-border">
               {FEATURES.map(({ number, title, description, visual }, index) => (
                 <motion.article
                   key={number}
@@ -209,23 +128,21 @@ export function Landing({ onGetStarted, onSignIn }: LandingProps) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.55, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  className="group flex flex-col justify-between rounded-[1.75rem] border border-border bg-card p-6 sm:p-8 shadow-[var(--shadow-soft)] hover:border-foreground/20 transition-colors"
+                  className="group py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0"
                 >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-background/80">
-                        {visual}
-                      </div>
-                      <span className="font-mono text-xs text-muted-foreground">{number}</span>
+                  <div className="flex items-center justify-between">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-md border border-border bg-muted/40">
+                      {visual}
                     </div>
-
-                    <h3 className="mt-6 font-display text-xl font-semibold tracking-tight text-foreground">
-                      {title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                      {description}
-                    </p>
+                    <span className="font-mono text-xs text-muted-foreground">{number}</span>
                   </div>
+
+                  <h3 className="mt-6 font-display text-xl font-semibold tracking-tight text-foreground">
+                    {title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                    {description}
+                  </p>
                 </motion.article>
               ))}
             </div>
@@ -267,49 +184,52 @@ export function Landing({ onGetStarted, onSignIn }: LandingProps) {
           </div>
         </section>
 
-        {/* Minimalist closing CTA */}
-        <section className="px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24">
+        {/* Architectural full-width closing CTA band */}
+        <section className="relative overflow-hidden border-t border-border bg-card/35 py-20 sm:py-24 lg:py-28">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 -bottom-24 mx-auto h-56 w-2/3 blur-3xl opacity-35"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, color-mix(in oklab, var(--color-calorie) 32%, transparent), transparent 70%)",
+            }}
+          />
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-border bg-card px-6 py-14 sm:px-12 sm:py-20 text-center shadow-[var(--shadow-soft)]"
+            className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 -bottom-24 mx-auto h-56 w-2/3 rounded-full blur-3xl opacity-45"
-              style={{
-                background:
-                  "radial-gradient(ellipse at center, color-mix(in oklab, var(--color-calorie) 35%, transparent), transparent 70%)",
-              }}
-            />
-            <div className="relative mx-auto max-w-xl">
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.08]">
+            <div className="max-w-xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-calorie">
+                Get started
+              </p>
+              <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.08]">
                 Track smarter.
                 <br />
                 Keep it simple.
               </h2>
               <p className="mt-4 text-sm sm:text-base text-muted-foreground">
-                Create an account in seconds or explore instantly with the demo workspace.
+                Set up your personal goals in under a minute and start logging with clarity.
               </p>
-              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={onGetStarted}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-calorie px-7 py-3.5 text-sm sm:text-base font-semibold text-calorie-foreground shadow-[var(--shadow-glow)] hover:opacity-95 active:scale-[0.98] transition"
-                >
-                  Get started free
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={onSignIn}
-                  className="w-full sm:w-auto px-5 py-3 text-sm font-medium text-muted-foreground hover:text-foreground transition"
-                >
-                  Sign in to existing account
-                </button>
-              </div>
+            </div>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={onGetStarted}
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-calorie px-7 py-3.5 text-sm sm:text-base font-semibold text-calorie-foreground shadow-[var(--shadow-glow)] hover:opacity-95 active:scale-[0.98] transition"
+              >
+                Get started free
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={onSignIn}
+                className="inline-flex items-center justify-center rounded-md border border-border bg-background px-6 py-3.5 text-sm sm:text-base font-medium text-foreground hover:bg-muted/60 transition"
+              >
+                Sign in
+              </button>
             </div>
           </motion.div>
         </section>
